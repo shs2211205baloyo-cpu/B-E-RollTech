@@ -21,6 +21,51 @@
     </div>
 </header>
 
+<script>
+    const root = document.documentElement;
+    const themeStorageKey = "rolltech-theme";
+    const themeButton = document.querySelector(".theme-toggle");
+
+    function setTheme(theme) {
+        root.dataset.theme = theme;
+        root.style.colorScheme = theme;
+
+        if (!themeButton) return;
+
+        const isDark = theme === "dark";
+        themeButton.textContent = isDark ? "☀" : "☾";
+        themeButton.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+        themeButton.setAttribute("aria-pressed", String(isDark));
+    }
+
+    let savedTheme = null;
+
+    try {
+        savedTheme = localStorage.getItem(themeStorageKey);
+    } catch (error) {
+        console.warn("Theme preference could not be read from local storage.", error);
+    }
+
+    setTheme(
+        savedTheme === "light" || savedTheme === "dark"
+            ? savedTheme
+            : window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light"
+    );
+
+    themeButton?.addEventListener("click", () => {
+        const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+        setTheme(nextTheme);
+
+        try {
+            localStorage.setItem(themeStorageKey, nextTheme);
+        } catch (error) {
+            console.warn("Theme preference could not be saved to local storage.", error);
+        }
+    });
+</script>
+
 <style>
     .navbar {
         height: 82px;
