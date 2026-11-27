@@ -15,27 +15,50 @@
       project in mind? We would be glad to hear about it.
     </p>
 
-    <div class="contact-links">
-      <a href="mailto:hello@berolltech.com" class="contact-link">
+    <form class="contact-form" id="contact-form">
+      <label>
+        <span>NAME</span>
+        <input type="text" name="name" placeholder="Your name" required />
+      </label>
+
+      <label>
         <span>EMAIL</span>
-        <strong>B&ERollTech@gmail.com</strong>
-        <b>↗</b>
-      </a>
+        <input type="email" name="email" placeholder="you@example.com" required />
+      </label>
 
-      <a href="#projects" class="contact-link">
-        <span>PORTFOLIO</span>
-        <strong>View selected work</strong>
-        <b>↗</b>
-      </a>
+      <label>
+        <span>MESSAGE</span>
+        <textarea name="message" placeholder="Tell us about your project" rows="5" required></textarea>
+      </label>
 
-      <a href="#home" class="contact-link">
-        <span>BACK TO TOP</span>
-        <strong>RollTech studio</strong>
-        <b>↑</b>
-      </a>
-    </div>
+      <button type="submit" class="contact-submit">
+        <span>SEND MESSAGE</span>
+        <b>↗</b>
+      </button>
+    </form>
   </div>
 </section>
+
+<script>
+  const contactForm = document.querySelector("#contact-form");
+
+  contactForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const form = event.currentTarget as HTMLFormElement;
+    const formData = new FormData(form);
+    const name = String(formData.get("name") || "");
+    const email = String(formData.get("email") || "");
+    const message = String(formData.get("message") || "");
+
+    const subject = encodeURIComponent(`Website inquiry from ${name}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+    );
+
+    window.location.href = `mailto:BERollTech@gmail.com?subject=${subject}&body=${body}`;
+  });
+</script>
 
 <style>
   .contact {
@@ -55,39 +78,78 @@
     line-height: 1.9;
   }
 
-  .contact-links {
-    border-top: 1px solid #d4d1ca;
-  }
-
-  .contact-link {
+  .contact-form {
     display: grid;
-    grid-template-columns: 130px 1fr 20px;
-    align-items: center;
-    gap: 20px;
-    min-height: 82px;
-    border-bottom: 1px solid #d4d1ca;
-    transition: padding 0.25s ease, opacity 0.25s ease;
+    gap: 22px;
   }
 
-  .contact-link:hover {
-    padding-left: 12px;
-    padding-right: 12px;
+  .contact-form label {
+    display: grid;
+    gap: 9px;
   }
 
-  .contact-link span,
-  .contact-link b {
-    color: #77756f;
+  .contact-form label span,
+  .contact-submit b {
+    color: var(--muted);
     font-size: 9px;
     letter-spacing: 1.5px;
   }
 
-  .contact-link strong {
+  .contact-form input,
+  .contact-form textarea {
+    width: 100%;
+    border: 1px solid var(--border-strong);
+    border-radius: 0;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
     font-size: 14px;
-    font-weight: 500;
+    outline: none;
+    padding: 15px 16px;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
   }
 
-  .contact-link b {
+  .contact-form textarea {
+    resize: vertical;
+    min-height: 130px;
+  }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    border-color: var(--muted);
+  }
+
+  .contact-submit {
+    min-height: 58px;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 1fr 20px;
+    align-items: center;
+    gap: 20px;
+    padding: 0 16px;
+    text-align: left;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .contact-submit span {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .contact-submit b {
     text-align: right;
+  }
+
+  .contact-submit:hover {
+    background: #222220;
+    color: #f4f2ed;
+  }
+
+  .contact-submit:hover b {
+    color: #f4f2ed;
   }
 
   @media (max-width: 768px) {
@@ -96,19 +158,5 @@
       gap: 45px;
     }
 
-    .contact-link {
-      grid-template-columns: 100px 1fr 20px;
-      gap: 12px;
-    }
-  }
-
-  @media (max-width: 420px) {
-    .contact-link {
-      grid-template-columns: 85px 1fr 16px;
-    }
-
-    .contact-link strong {
-      font-size: 12px;
-    }
   }
 </style>
